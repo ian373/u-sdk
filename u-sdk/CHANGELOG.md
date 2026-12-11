@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+[server_chan]
+
+- **Breaking** `server_chan` 从 Server 酱 3 迁移到 Server 酱 Max，调用方需改用 Max SendKey。客户端默认总超时为 5 秒，可通过 `Client::builder` 自定义。
+- HTTP 429（含空响应体）返回 `Error::RateLimited`，可识别的服务端拒绝返回 `Error::Api`，其余 HTTP 异常返回 `Error::Http`。
+
 ## [0.7.0] - 2026-07-11
 
 ### Changed
