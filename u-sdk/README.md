@@ -20,23 +20,26 @@ sdk包含有以下应用部分功能：
 启用 `server_chan` feature，并从应用配置或环境变量读取 Max SendKey。
 `Client::builder()` 的 `send_key` 必填。省略 `timeout` 时，该客户端的每次推送请求默认使用 5 秒总超时。
 
-```rust
-use std::time::Duration;
-use u_sdk::server_chan::Client;
+```rust,no_run
+# #[cfg(feature = "server_chan")]
+async fn send_backup_notification(send_key: &str) -> Result<String, u_sdk::server_chan::Error> {
+    use std::time::Duration;
+    use u_sdk::server_chan::Client;
 
-let client = Client::builder()
-    .send_key(&send_key)
-    .timeout(Duration::from_secs(20))
-    .build()?;
-let receipt = client
-    .send_msg()
-    .title("备份完成")
-    .description("数据库备份通过校验")
-    .tags(["备份", "生产"])
-    .build()
-    .send()
-    .await?;
-let message_id = receipt.message_id;
+    let client = Client::builder()
+        .send_key(send_key)
+        .timeout(Duration::from_secs(20))
+        .build()?;
+    let receipt = client
+        .send_msg()
+        .title("备份完成")
+        .description("数据库备份通过校验")
+        .tags(["备份", "生产"])
+        .build()
+        .send()
+        .await?;
+    Ok(receipt.message_id)
+}
 ```
 
 手动实发时，在 `u-sdk` crate 目录下把 `tests/server_chan/config.sample.toml` 复制为 `tests/server_chan/config.toml`，填入 Max SendKey 后运行下列命令。
